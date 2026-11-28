@@ -9,9 +9,10 @@ import PayInstructions from '@/components/PayInstructions'
 import InstallButton from '@/components/InstallButton'
 import { activateManifest, MIRA_MANIFEST_HREF } from '@/utils/installPrompt'
 
-// Lime accent on black: #c6f432. It is used for the main actions, the "29 DAYS FREE" badge, the recommended plan and
-// the check marks that matter. On the black background it has a contrast ratio of about 16:1, and black text on a lime
-// button is just as readable. Everything else stays black and white.
+// Forest black page (#0b140f) with a lime accent (#c6f432). Cards and the table sit on a slightly lighter forest surface
+// (#151d19). Lime is used for the main actions, the "29 DAYS FREE" badge, the recommended plan and the check marks that
+// matter: about 14.6:1 on the page, and black text on a lime button is just as readable. Small text is never dimmer than
+// white at 50% (5.3:1), which keeps it readable.
 
 type Cell = string | boolean
 interface Row { label: string; essential: Cell; signature: Cell }
@@ -96,7 +97,7 @@ export default function MiraLanding() {
   ]
 
   return (
-    <div className="min-h-screen bg-[#0a0a0b] text-[#e8e8e6] selection:bg-[#c6f432] selection:text-black">
+    <div className="min-h-screen bg-[#0b140f] text-[#e8e8e6] selection:bg-[#c6f432] selection:text-black">
       <header className="mx-auto flex max-w-5xl items-center justify-between px-5 py-6">
         <span className="font-display text-xl">MIRA<span className="text-[#c6f432]">.</span></span>
         <div className="flex items-center gap-4">
@@ -153,13 +154,13 @@ export default function MiraLanding() {
         </p>
         <div className="grid items-start gap-5 md:grid-cols-2 lg:grid-cols-4">
           {/* PREVIEW - free trial */}
-          <div className="relative rounded-2xl border border-dashed border-[#c6f432]/40 p-6">
-            <span className="absolute -top-3 left-5 inline-flex items-center gap-1 rounded-full border border-[#c6f432]/40 bg-[#0a0a0b] px-3 py-1 text-[11px] text-[#c6f432]">
+          <div className="relative rounded-2xl border border-dashed border-[#c6f432]/40 bg-[#151d19] p-6">
+            <span className="absolute -top-3 left-5 inline-flex items-center gap-1 rounded-full border border-[#c6f432]/40 bg-[#0b140f] px-3 py-1 text-[11px] text-[#c6f432]">
               <Sparkles size={11} /> {PREVIEW_TRIAL_DAYS}-DAY FREE TRIAL
             </span>
             <p className="text-sm text-white/60">MIRA Preview</p>
             <p className="mt-1 text-2xl font-medium">
-              KSh 0<span className="text-sm text-white/40"> for {PREVIEW_TRIAL_DAYS} days</span>
+              KSh 0<span className="text-sm text-white/50"> for {PREVIEW_TRIAL_DAYS} days</span>
             </p>
             <p className="mt-2 text-xs text-white/50">Try MIRA before you pay. This is a temporary trial, not a permanent free plan.</p>
             <ul className="mt-5 space-y-2.5">
@@ -176,22 +177,22 @@ export default function MiraLanding() {
             >
               Start free trial
             </Link>
-            <p className="mt-3 text-xs text-white/40">
+            <p className="mt-3 text-xs text-white/50">
               After {PREVIEW_TRIAL_DAYS} days you choose a plan to keep your store online. Your products and settings are saved.
             </p>
           </div>
 
           {/* ESSENTIAL */}
-          <div className="rounded-2xl border border-white/10 p-6">
+          <div className="rounded-2xl border border-white/10 bg-[#151d19] p-6">
             <p className="text-sm text-white/60">{essential.name}</p>
             <p className="mt-1 text-2xl font-medium">
-              KSh {essentialPrice.toLocaleString()}<span className="text-sm text-white/40">/month</span>
+              KSh {essentialPrice.toLocaleString()}<span className="text-sm text-white/50">/month</span>
             </p>
             <p className="mt-2 text-xs text-white/50">A simple online home for your boutique.</p>
             <ul className="mt-5 space-y-2.5">
               {essentialFeatures.map((f) => (
                 <li key={f} className="flex items-start gap-2 text-sm text-white/70">
-                  <Check size={15} className="mt-0.5 shrink-0 text-white/40" />
+                  <Check size={15} className="mt-0.5 shrink-0 text-white/50" />
                   {f}
                 </li>
               ))}
@@ -212,7 +213,7 @@ export default function MiraLanding() {
             </span>
             <p className="text-sm text-white/70">{signature.name}</p>
             <p className="mt-1 text-2xl font-medium">
-              KSh {signaturePrice.toLocaleString()}<span className="text-sm text-white/40">/month</span>
+              KSh {signaturePrice.toLocaleString()}<span className="text-sm text-white/50">/month</span>
             </p>
             <p className="mt-2 text-xs text-white/60">A more organized, branded shopping experience for growing boutiques.</p>
             <div className="mt-5 flex items-start gap-3 rounded-lg border border-[#c6f432]/30 bg-[#c6f432]/10 p-3">
@@ -248,28 +249,28 @@ export default function MiraLanding() {
 
           {/* ATELIER - coming soon, no price */}
           <div className="relative rounded-2xl border border-white/10 bg-white/[0.02] p-6">
-            <span className="absolute -top-3 right-5 rounded-full border border-white/20 bg-[#0a0a0b] px-3 py-1 text-xs text-white/70">
+            <span className="absolute -top-3 right-5 rounded-full border border-white/20 bg-[#0b140f] px-3 py-1 text-xs text-white/70">
               Coming Soon
             </span>
             <div className="flex items-center gap-2 opacity-70">
               <p className="text-sm text-white/60">{atelier.name}</p>
-              <Lock size={13} className="text-white/40" />
+              <Lock size={13} className="text-white/50" />
             </div>
             <p className="mt-1 text-xl font-medium text-white/50">Coming Soon</p>
-            <p className="mt-4 text-sm text-white/40">
+            <p className="mt-4 text-sm text-white/50">
               Advanced e-commerce tools and powerful business features are coming soon.
             </p>
             <button
               disabled
               aria-disabled="true"
-              className="mt-6 w-full cursor-not-allowed rounded-full bg-white/10 py-2.5 text-sm text-white/40"
+              className="mt-6 w-full cursor-not-allowed rounded-full bg-white/10 py-2.5 text-sm text-white/50"
             >
               Coming Soon
             </button>
           </div>
         </div>
 
-        <div className="mt-14 overflow-x-auto rounded-2xl border border-white/10">
+        <div className="mt-14 overflow-x-auto rounded-2xl border border-white/10 bg-[#151d19]">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-white/10">
@@ -290,14 +291,14 @@ export default function MiraLanding() {
           </table>
         </div>
 
-        <p className="mt-6 text-center text-xs text-white/40">
+        <p className="mt-6 text-center text-xs text-white/50">
           MIRA Preview gives you the {essential.name} features for {PREVIEW_TRIAL_DAYS} days. Hosting and website
           maintenance are included in the monthly price. There is no separate maintenance fee, and nothing is charged
           automatically.
         </p>
       </section>
 
-      <footer className="border-t border-white/10 py-8 text-center text-xs text-white/40">
+      <footer className="border-t border-white/10 py-8 text-center text-xs text-white/50">
         MIRA · Built by FRANK DAVINCI TECHNOLOGIES
       </footer>
     </div>
