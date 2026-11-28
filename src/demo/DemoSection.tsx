@@ -77,7 +77,7 @@ export default function DemoSection({ essential, signature, atelier }: Props) {
           </Link>
         </div>
 
-        <p className="mt-5 text-xs text-white/40">
+        <p className="mt-5 text-xs text-white/50">
           {DEMO_STORE.name} is a fictional demonstration boutique with illustrated sample products. Your real store shows your own photos.
         </p>
       </div>
@@ -85,7 +85,7 @@ export default function DemoSection({ essential, signature, atelier }: Props) {
       {open && (
         <Suspense
           fallback={
-            <div role="status" className="fixed inset-0 z-50 flex items-center justify-center bg-[#0a0a0b]/90 text-sm text-white/70">
+            <div role="status" className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b140f]/90 text-sm text-white/70">
               Loading the demo store...
             </div>
           }
