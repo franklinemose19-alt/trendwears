@@ -8,13 +8,13 @@ import { captureReferralFromUrl, getPendingReferral, clearPendingReferral } from
 import { PREVIEW_TRIAL_DAYS } from '@/config'
 import type { Business } from '@/types'
 
-const inputClass = 'w-full rounded-lg border border-white/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-white/40'
+const inputClass = 'w-full rounded-lg border border-white/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-[#c6f432]'
 
 // The free-trial promise, shown wherever a new store is created.
 function FreeTrialNote({ referralCode }: { referralCode: string | null }) {
   return (
-    <div className="mt-4 rounded-xl border border-white/15 bg-white/5 px-4 py-3">
-      <p className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.2em] text-white/70">
+    <div className="mt-4 rounded-xl border border-[#c6f432]/30 bg-[#c6f432]/10 px-4 py-3">
+      <p className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.2em] text-[#c6f432]">
         <Sparkles size={12} aria-hidden="true" /> {PREVIEW_TRIAL_DAYS} DAYS FREE
       </p>
       <p className="mt-1 text-xs text-white/60">
@@ -124,7 +124,7 @@ export default function Register() {
 
   if (checkingSession) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0a0a0b] text-white/50">
+      <div className="flex min-h-screen items-center justify-center bg-[#0b140f] text-white/50">
         Loading...
       </div>
     )
@@ -133,15 +133,15 @@ export default function Register() {
   // Already signed in AND already owns a business - don't silently redirect, explain clearly.
   if (loggedInEmail && existingBusiness) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0a0a0b] px-5 text-center text-[#e8e8e6]">
-        <div className="w-full max-w-sm rounded-2xl border border-white/10 p-8">
+      <div className="flex min-h-screen items-center justify-center bg-[#0b140f] px-5 text-center text-[#e8e8e6]">
+        <div className="w-full max-w-sm rounded-2xl border border-white/10 bg-[#151d19] p-8">
           <h1 className="font-display text-xl">You already have a store</h1>
           <p className="mt-2 text-sm text-white/60">
             Signed in as {loggedInEmail}, which already owns <strong>{existingBusiness.name}</strong>.
           </p>
           <Link
             to="/admin"
-            className="mt-6 block rounded-lg bg-white py-2.5 text-sm font-medium text-black"
+            className="mt-6 block rounded-lg bg-[#c6f432] py-2.5 text-sm font-semibold text-black hover:bg-[#d6ff52] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6f432]"
           >
             Go to your dashboard
           </Link>
@@ -159,8 +159,8 @@ export default function Register() {
   // Already signed in but no business yet (e.g. confirmed email, came back to finish up).
   if (loggedInEmail && !existingBusiness) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0a0a0b] px-5 text-[#e8e8e6]">
-        <form onSubmit={handleCompleteRegistration} className="w-full max-w-sm rounded-2xl border border-white/10 p-8">
+      <div className="flex min-h-screen items-center justify-center bg-[#0b140f] px-5 text-[#e8e8e6]">
+        <form onSubmit={handleCompleteRegistration} className="w-full max-w-sm rounded-2xl border border-white/10 bg-[#151d19] p-8">
           <h1 className="font-display text-2xl">Finish setting up your store</h1>
           <p className="mt-1 text-sm text-white/50">Signed in as {loggedInEmail}</p>
 
@@ -182,7 +182,7 @@ export default function Register() {
           <button
             type="submit"
             disabled={busy}
-            className="mt-6 w-full rounded-lg bg-white py-2.5 text-sm font-medium text-black disabled:opacity-50"
+            className="mt-6 w-full rounded-lg bg-[#c6f432] py-2.5 text-sm font-semibold text-black hover:bg-[#d6ff52] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6f432] disabled:opacity-50"
           >
             {busy ? 'Setting up...' : 'Start My Free Store'}
           </button>
@@ -193,8 +193,8 @@ export default function Register() {
 
   // Not signed in at all - full signup form.
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0a0a0b] px-5 py-10 text-[#e8e8e6]">
-      <form onSubmit={handleSignUpAndRegister} className="w-full max-w-sm rounded-2xl border border-white/10 p-8">
+    <div className="flex min-h-screen items-center justify-center bg-[#0b140f] px-5 py-10 text-[#e8e8e6]">
+      <form onSubmit={handleSignUpAndRegister} className="w-full max-w-sm rounded-2xl border border-white/10 bg-[#151d19] p-8">
         <h1 className="font-display text-2xl">Start your free store</h1>
         <p className="mt-1 text-sm text-white/50">Your own branded online store, powered by MIRA</p>
 
@@ -225,13 +225,13 @@ export default function Register() {
         <button
           type="submit"
           disabled={busy}
-          className="mt-6 w-full rounded-lg bg-white py-2.5 text-sm font-medium text-black disabled:opacity-50"
+          className="mt-6 w-full rounded-lg bg-[#c6f432] py-2.5 text-sm font-semibold text-black hover:bg-[#d6ff52] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6f432] disabled:opacity-50"
         >
           {busy ? 'Setting up...' : 'Start My Free Store'}
         </button>
 
         <p className="mt-5 text-center text-sm text-white/50">
-          Already have a store? <Link to="/login" className="text-white hover:underline">Sign in</Link>
+          Already have a store? <Link to="/login" className="text-[#c6f432] hover:underline">Sign in</Link>
         </p>
       </form>
     </div>
