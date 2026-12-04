@@ -26,10 +26,10 @@ import MiraProtectedRoute from '@/components/MiraProtectedRoute'
 
 function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#0a0a0b] px-5 text-center text-[#e8e8e6]">
+        <div className="flex min-h-screen flex-col items-center justify-center bg-[#0b140f] px-5 text-center text-[#e8e8e6]">
       <h1 className="font-display text-2xl">Page not found</h1>
       <p className="mt-2 text-white/60">That page doesn't exist.</p>
-      <Link to="/" className="mt-6 rounded-full bg-white px-6 py-3 text-sm font-medium text-black">
+            <Link to="/" className="mt-6 rounded-full bg-[#c6f432] px-6 py-3 text-sm font-semibold text-black hover:bg-[#d6ff52]">
         Go to MIRA home
       </Link>
     </div>
