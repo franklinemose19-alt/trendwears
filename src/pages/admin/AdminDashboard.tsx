@@ -66,24 +66,24 @@ export default function AdminDashboard() {
         <p className="text-sm text-white/50">Welcome back</p>
         <h1 className="mt-1 font-display text-2xl md:text-3xl">{business.name}</h1>
         <p className="mt-2 text-sm text-white/50">
-          <span className={visibility.live ? 'text-green-400' : 'text-red-400'}>{visibility.label}</span> - {visibility.detail}
+          <span className={visibility.live ? 'text-[#c6f432]' : 'text-red-400'}>{visibility.label}</span> - {visibility.detail}
         </p>
       </div>
 
       <section aria-label="Store statistics">
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-white/10 md:grid-cols-4">
           {statItems.map(([label, value]) => (
-            <div key={label} className="bg-[#0f0f10] p-4">
+            <div key={label} className="bg-[#0b140f] p-4">
               <dt className="text-xs text-white/45">{label}</dt>
               <dd className="mt-1 text-xl font-medium">{value}</dd>
             </div>
           ))}
         </dl>
-        <p className="mt-2 text-[11px] text-white/35">Counts come from real activity on your store. Store visits and order totals are not tracked yet.</p>
+        <p className="mt-2 text-[11px] text-white/50">Counts come from real activity on your store. Store visits and order totals are not tracked yet.</p>
       </section>
 
       <section aria-label="Quick actions" className="flex flex-wrap items-center gap-3">
-        <Link to="/admin/products?add=1" className={action + ' bg-white text-black'}>
+        <Link to="/admin/products?add=1" className={action + ' bg-[#c6f432] text-black hover:bg-[#d6ff52]'}>
           <Plus size={16} aria-hidden="true" /> Add Product
         </Link>
         <Link to="/admin/products" className={action + ' border border-white/25 text-white/90 hover:border-white/50'}>
@@ -97,7 +97,7 @@ export default function AdminDashboard() {
 
       {notices.length > 0 && (
         <section aria-label="Notifications">
-          <h2 className="text-xs font-medium uppercase tracking-wide text-white/40">Needs your attention</h2>
+          <h2 className="text-xs font-medium uppercase tracking-wide text-white/50">Needs your attention</h2>
           <ul className="mt-2 divide-y divide-white/10 border-y border-white/10">
             {notices.map((n) => (
               <li key={n.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
@@ -115,13 +115,13 @@ export default function AdminDashboard() {
 
       <section aria-label="Recent activity">
         <div className="flex items-center justify-between">
-          <h2 className="text-xs font-medium uppercase tracking-wide text-white/40">Recent activity</h2>
+          <h2 className="text-xs font-medium uppercase tracking-wide text-white/50">Recent activity</h2>
           <Link to="/admin/orders" className="text-xs text-white/60 underline hover:text-white">See all</Link>
         </div>
         {enquiries === null ? (
-          <p className="mt-3 text-sm text-white/40">Loading...</p>
+          <p className="mt-3 text-sm text-white/50">Loading...</p>
         ) : enquiries.length === 0 ? (
-          <p className="mt-3 text-sm text-white/40">
+          <p className="mt-3 text-sm text-white/50">
             No WhatsApp enquiries yet. They appear here when a customer taps Order on WhatsApp.
           </p>
         ) : (
@@ -131,7 +131,7 @@ export default function AdminDashboard() {
                 <span className="min-w-0 truncate">
                   WhatsApp enquiry{e.product_name ? ' for ' + e.product_name : ''}
                 </span>
-                <span className="shrink-0 text-xs text-white/40">{timeAgo(e.created_at, now)}</span>
+                <span className="shrink-0 text-xs text-white/50">{timeAgo(e.created_at, now)}</span>
               </li>
             ))}
           </ul>
