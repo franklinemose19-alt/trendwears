@@ -118,7 +118,7 @@ export default function PaymentPanel({ business, payments, essential, signature,
               type="button"
               aria-pressed={selected}
               onClick={() => setPlan(id)}
-              className={'rounded-xl border px-4 py-3 text-left text-sm ' + (selected ? 'border-white bg-white/10' : 'border-white/15 hover:border-white/40')}
+              className={'rounded-xl border px-4 py-3 text-left text-sm ' + (selected ? 'border-[#c6f432] bg-[#c6f432]/10' : 'border-white/15 hover:border-white/40')}
             >
               <span className="block font-medium">{p.name}</span>
               <span className="block text-white/60">KSh {(p.monthly_price as number).toLocaleString()}/month</span>
@@ -148,12 +148,12 @@ export default function PaymentPanel({ business, payments, essential, signature,
             autoCapitalize="characters"
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? 'mpesa-code-error' : undefined}
-            className="w-full rounded-lg border border-white/15 bg-transparent px-3 py-2 text-sm uppercase outline-none focus:border-white/40"
+            className="w-full rounded-lg border border-white/15 bg-transparent px-3 py-2 text-sm uppercase outline-none focus:border-[#c6f432]"
           />
           <button
             type="submit"
             disabled={busy}
-            className="shrink-0 rounded-full bg-white px-6 py-2.5 text-sm font-medium text-black disabled:opacity-60"
+            className="shrink-0 rounded-full bg-[#c6f432] px-6 py-2.5 text-sm font-semibold text-black hover:bg-[#d6ff52] disabled:opacity-60"
           >
             {busy ? 'Sending...' : 'Submit payment for checking'}
           </button>
@@ -163,9 +163,9 @@ export default function PaymentPanel({ business, payments, essential, signature,
       </form>
 
       <div className="mt-6">
-        <h3 className="text-xs font-medium uppercase tracking-wide text-white/40">Your payments</h3>
+        <h3 className="text-xs font-medium uppercase tracking-wide text-white/50">Your payments</h3>
         {payments.length === 0 ? (
-          <p className="mt-2 text-sm text-white/40">No payments submitted yet.</p>
+          <p className="mt-2 text-sm text-white/50">No payments submitted yet.</p>
         ) : (
           <ul className="mt-2 space-y-2">
             {payments.map((p) => (
