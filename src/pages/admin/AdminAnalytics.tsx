@@ -33,7 +33,7 @@ export default function AdminAnalytics() {
         <p className="mt-2 text-sm text-white/50">
           Upgrade to see how customers find and engage with your products.
         </p>
-        <Link to="/admin/settings?tab=subscription" className="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-white px-6 text-sm font-medium text-black">
+        <Link to="/admin/settings?tab=subscription" className="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-[#c6f432] px-6 text-sm font-semibold text-black hover:bg-[#d6ff52]">
           View plan options
         </Link>
       </div>
@@ -67,9 +67,9 @@ export default function AdminAnalytics() {
 function Ranking({ title, items }: { title: string; items: { label: string; value: string }[] }) {
   return (
     <section>
-      <h2 className="text-xs font-medium uppercase tracking-wide text-white/40">{title}</h2>
+      <h2 className="text-xs font-medium uppercase tracking-wide text-white/50">{title}</h2>
       {items.length === 0 ? (
-        <p className="mt-3 text-sm text-white/40">Nothing yet.</p>
+        <p className="mt-3 text-sm text-white/50">Nothing yet.</p>
       ) : (
         <ol className="mt-2 divide-y divide-white/10 border-y border-white/10 text-sm">
           {items.map((item, i) => (
