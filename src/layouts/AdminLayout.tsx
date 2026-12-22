@@ -38,30 +38,30 @@ export default function AdminLayout() {
   const context: AdminContextValue = { business, features, payments, loading, reload, setBusiness }
 
   return (
-    <div className="flex min-h-screen bg-[#0f0f10] text-[#e8e8e6]">
+    <div className="flex min-h-screen bg-[#0b140f] text-[#e8e8e6]">
       <AdminSidebar business={business} />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-white/10 bg-[#0f0f10]/95 px-4 py-3 backdrop-blur md:px-8">
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-white/10 bg-[#0b140f]/95 px-4 py-3 backdrop-blur md:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <span className="truncate font-display text-base md:hidden">{name}</span>
             {visibility && (
               <span
                 className={
                   'inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs ' +
-                  (visibility.live ? 'bg-green-500/15 text-green-400' : 'bg-red-500/15 text-red-400')
+                  (visibility.live ? 'bg-[#c6f432]/15 text-[#c6f432]' : 'bg-red-500/15 text-red-400')
                 }
               >
-                <span aria-hidden="true" className={'h-1.5 w-1.5 rounded-full ' + (visibility.live ? 'bg-green-400' : 'bg-red-400')} />
+                <span aria-hidden="true" className={'h-1.5 w-1.5 rounded-full ' + (visibility.live ? 'bg-[#c6f432]' : 'bg-red-400')} />
                 {visibility.label}
               </span>
             )}
-            {visibility && <span className="hidden truncate text-xs text-white/40 lg:inline">{visibility.detail}</span>}
+            {visibility && <span className="hidden truncate text-xs text-white/50 lg:inline">{visibility.detail}</span>}
           </div>
           {business && (
             <Link
               to={'/store/' + business.slug}
-              className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full border border-white/20 px-4 text-xs text-white/80 hover:border-white/50 hover:text-white"
+              className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full border border-white/20 px-4 text-xs text-white/80 hover:border-[#c6f432] hover:text-[#c6f432]"
             >
               View My Store <ExternalLink size={12} aria-hidden="true" />
             </Link>
