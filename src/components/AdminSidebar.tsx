@@ -44,7 +44,7 @@ export default function AdminSidebar({ business }: { business: Business | null }
             end={end}
             className={({ isActive }) =>
               'flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ' +
-              (isActive ? 'bg-white/10 text-white' : 'text-white/55 hover:bg-white/5 hover:text-white')
+              (isActive ? 'bg-[#c6f432]/10 text-[#c6f432]' : 'text-white/55 hover:bg-white/5 hover:text-white')
             }
           >
             <Icon size={16} aria-hidden="true" />
@@ -70,7 +70,7 @@ export function AdminBottomNav() {
   return (
     <nav
       aria-label="Main (mobile)"
-      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-white/10 bg-[#0f0f10]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-white/10 bg-[#0b140f]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
       {links.map(({ to, short, icon: Icon, end }) => (
         <NavLink
@@ -79,7 +79,7 @@ export function AdminBottomNav() {
           end={end}
           className={({ isActive }) =>
             'flex min-h-[56px] flex-col items-center justify-center gap-0.5 text-[10px] ' +
-            (isActive ? 'text-white' : 'text-white/50')
+            (isActive ? 'text-[#c6f432]' : 'text-white/50')
           }
         >
           <Icon size={19} aria-hidden="true" />
