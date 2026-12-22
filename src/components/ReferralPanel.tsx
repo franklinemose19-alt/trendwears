@@ -19,7 +19,7 @@ export default function ReferralPanel({ storeName }: { storeName: string }) {
       .catch(() => setState('error'))
   }, [])
 
-  if (state === 'loading') return <p className="text-sm text-white/40">Loading your referral details...</p>
+  if (state === 'loading') return <p className="text-sm text-white/50">Loading your referral details...</p>
   if (state === 'error' || !summary) {
     return <p role="alert" className="text-sm text-red-300">We could not load your referral details right now. Please try again later.</p>
   }
@@ -61,7 +61,7 @@ export default function ReferralPanel({ storeName }: { storeName: string }) {
         <p className="mt-1 max-w-xl text-sm text-white/60">
           Invite other boutique owners to join MIRA for a chance to qualify for a top spot on our upcoming marketplace.
         </p>
-        <p className="mt-1 text-xs text-white/40">Marketplace launch details and placement criteria will be announced soon.</p>
+        <p className="mt-1 text-xs text-white/50">Marketplace launch details and placement criteria will be announced soon.</p>
       </div>
 
       <div>
@@ -73,7 +73,7 @@ export default function ReferralPanel({ storeName }: { storeName: string }) {
           onFocus={(e) => e.currentTarget.select()}
           className="w-full rounded-lg border border-white/15 bg-transparent px-3 py-2 text-sm text-white/80"
         />
-        <p className="mt-1 text-xs text-white/40">Your code: <span className="font-mono text-white/70">{summary.code}</span></p>
+        <p className="mt-1 text-xs text-white/50">Your code: <span className="font-mono text-white/70">{summary.code}</span></p>
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <button type="button" onClick={copy} className={btn}>
             <Copy size={16} aria-hidden="true" /> Copy link
@@ -93,13 +93,13 @@ export default function ReferralPanel({ storeName }: { storeName: string }) {
       <section aria-label="Your referral numbers">
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-white/10 md:grid-cols-4">
           {stats.map(([label, value]) => (
-            <div key={label} className="bg-[#0f0f10] p-4">
+            <div key={label} className="bg-[#0b140f] p-4">
               <dt className="text-xs text-white/45">{label}</dt>
               <dd className="mt-1 text-xl font-medium">{value}</dd>
             </div>
           ))}
         </dl>
-        <p className="mt-2 text-[11px] text-white/35">
+        <p className="mt-2 text-[11px] text-white/50">
           A referral counts as active only when the new boutique has signed up, set up its store, published it and become a
           paying subscriber. A free trial on its own does not count.
         </p>
@@ -119,18 +119,18 @@ export default function ReferralPanel({ storeName }: { storeName: string }) {
             aria-valuenow={Math.min(partner.active_paying_in_period, partner.target)}
             className="mt-2 h-2 overflow-hidden rounded-full bg-white/10"
           >
-            <div className="h-full rounded-full bg-white" style={{ width: Math.min(100, (partner.active_paying_in_period / partner.target) * 100) + '%' }} />
+            <div className="h-full rounded-full bg-[#c6f432]" style={{ width: Math.min(100, (partner.active_paying_in_period / partner.target) * 100) + '%' }} />
           </div>
-          <p className="mt-2 text-xs text-white/40">
+          <p className="mt-2 text-xs text-white/50">
             Counted from {formatTrialDate(partner.since)} to {formatTrialDate(partner.ends_at)}. MIRA reviews this target; nothing changes automatically.
           </p>
         </section>
       )}
 
       <section aria-label="Boutiques you referred">
-        <h4 className="text-xs font-medium uppercase tracking-wide text-white/40">Boutiques you referred</h4>
+        <h4 className="text-xs font-medium uppercase tracking-wide text-white/50">Boutiques you referred</h4>
         {summary.referrals.length === 0 ? (
-          <p className="mt-3 text-sm text-white/40">No one has joined through your link yet. Share it with boutique owners you know.</p>
+          <p className="mt-3 text-sm text-white/50">No one has joined through your link yet. Share it with boutique owners you know.</p>
         ) : (
           <ul className="mt-2 divide-y divide-white/10 border-y border-white/10">
             {summary.referrals.map((r) => (
