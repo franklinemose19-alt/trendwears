@@ -50,11 +50,11 @@ export default function AdminOrders() {
       </p>
 
       <dl className="mt-5 grid max-w-md grid-cols-2 gap-px overflow-hidden rounded-xl bg-white/10">
-        <div className="bg-[#0f0f10] p-4">
+        <div className="bg-[#0b140f] p-4">
           <dt className="text-xs text-white/45">Enquiries, all time</dt>
           <dd className="mt-1 text-xl font-medium">{total ?? '-'}</dd>
         </div>
-        <div className="bg-[#0f0f10] p-4">
+        <div className="bg-[#0b140f] p-4">
           <dt className="text-xs text-white/45">Last 30 days</dt>
           <dd className="mt-1 text-xl font-medium">{last30 ?? '-'}</dd>
         </div>
@@ -70,7 +70,7 @@ export default function AdminOrders() {
             aria-selected={tab === t.id}
             aria-controls={'orders-panel-' + t.id}
             onClick={() => setTab(t.id)}
-            className={'min-h-[44px] whitespace-nowrap border-b-2 px-4 text-sm ' + (tab === t.id ? 'border-white text-white' : 'border-transparent text-white/50 hover:text-white')}
+            className={'min-h-[44px] whitespace-nowrap border-b-2 px-4 text-sm ' + (tab === t.id ? 'border-[#c6f432] text-white' : 'border-transparent text-white/50 hover:text-white')}
           >
             {t.label}
           </button>
@@ -80,15 +80,15 @@ export default function AdminOrders() {
       <div role="tabpanel" id={'orders-panel-' + tab} aria-labelledby={'orders-tab-' + tab} className="mt-4">
         {tab === 'recent' &&
           (enquiries === null ? (
-            <p className="text-sm text-white/40">Loading...</p>
+            <p className="text-sm text-white/50">Loading...</p>
           ) : enquiries.length === 0 ? (
-            <p className="text-sm text-white/40">No WhatsApp enquiries yet. Share your store to start receiving them.</p>
+            <p className="text-sm text-white/50">No WhatsApp enquiries yet. Share your store to start receiving them.</p>
           ) : (
             <ul className="divide-y divide-white/10 border-y border-white/10">
               {enquiries.map((e) => (
                 <li key={e.id} className="flex items-center justify-between gap-3 py-3 text-sm">
                   <span className="min-w-0 truncate">{e.product_name ?? 'A product'}</span>
-                  <span className="shrink-0 text-xs text-white/40">{timeAgo(e.created_at, now)}</span>
+                  <span className="shrink-0 text-xs text-white/50">{timeAgo(e.created_at, now)}</span>
                 </li>
               ))}
             </ul>
@@ -96,9 +96,9 @@ export default function AdminOrders() {
 
         {tab === 'products' &&
           (products === null ? (
-            <p className="text-sm text-white/40">Loading...</p>
+            <p className="text-sm text-white/50">Loading...</p>
           ) : byEnquiries.length === 0 ? (
-            <p className="text-sm text-white/40">You have not added any products yet.</p>
+            <p className="text-sm text-white/50">You have not added any products yet.</p>
           ) : (
             <ul className="divide-y divide-white/10 border-y border-white/10">
               {byEnquiries.map((p) => (
@@ -114,9 +114,9 @@ export default function AdminOrders() {
 
         {tab === 'sold' &&
           (products === null ? (
-            <p className="text-sm text-white/40">Loading...</p>
+            <p className="text-sm text-white/50">Loading...</p>
           ) : sold.length === 0 ? (
-            <p className="text-sm text-white/40">
+            <p className="text-sm text-white/50">
               Nothing is marked as sold yet. When an item sells, mark it as Sold in{' '}
               <Link to="/admin/products" className="underline hover:text-white">My Products</Link>.
             </p>
