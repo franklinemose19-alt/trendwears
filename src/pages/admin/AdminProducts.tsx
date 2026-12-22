@@ -157,7 +157,7 @@ export default function AdminProducts() {
 
   const chip = (selected: boolean) =>
     'min-h-[36px] whitespace-nowrap rounded-full border px-3.5 text-sm ' +
-    (selected ? 'border-white bg-white text-black' : 'border-white/15 text-white/60 hover:border-white/40 hover:text-white')
+    (selected ? 'border-[#c6f432] bg-[#c6f432] text-black' : 'border-white/15 text-white/60 hover:border-white/40 hover:text-white')
 
   return (
     <div>
@@ -169,7 +169,7 @@ export default function AdminProducts() {
         <button
           type="button"
           onClick={() => { setMessage(null); setEditing('new') }}
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-black"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full bg-[#c6f432] px-5 text-sm font-semibold text-black hover:bg-[#d6ff52]"
         >
           <Plus size={16} aria-hidden="true" /> Add product
         </button>
@@ -221,13 +221,13 @@ export default function AdminProducts() {
             )}
           </div>
           <div className="flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 md:w-64">
-            <Search size={15} aria-hidden="true" className="text-white/40" />
+            <Search size={15} aria-hidden="true" className="text-white/50" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search your products"
               aria-label="Search your products"
-              className="w-full bg-transparent text-sm outline-none placeholder:text-white/40"
+              className="w-full bg-transparent text-sm outline-none placeholder:text-white/50"
             />
           </div>
         </div>
@@ -235,10 +235,10 @@ export default function AdminProducts() {
 
       <div className="mt-4">
         {!loading && products.length === 0 && (
-          <p className="py-8 text-sm text-white/40">No products yet. Tap Add product to publish your first one.</p>
+          <p className="py-8 text-sm text-white/50">No products yet. Tap Add product to publish your first one.</p>
         )}
         {!loading && products.length > 0 && visible.length === 0 && (
-          <p className="py-8 text-sm text-white/40">No products match your search.</p>
+          <p className="py-8 text-sm text-white/50">No products match your search.</p>
         )}
 
         {visible.length > 0 && (
@@ -267,7 +267,7 @@ export default function AdminProducts() {
                     <p className="mt-0.5 text-xs text-white/60">
                       KSh {p.price.toLocaleString()} <span className="text-white/30">-</span> {STATUS_LABEL[p.status]}
                     </p>
-                    <p className="mt-0.5 text-xs text-white/35">
+                    <p className="mt-0.5 text-xs text-white/50">
                       {p.view_count} views - {p.like_count} likes - {p.whatsapp_click_count} enquiries
                     </p>
                   </div>
@@ -293,7 +293,7 @@ export default function AdminProducts() {
                         <MoreHorizontal size={16} aria-hidden="true" />
                       </button>
                       {menuFor === p.id && (
-                        <div role="menu" aria-label={'Actions for ' + p.name} className="absolute right-0 z-20 mt-1 w-52 rounded-xl border border-white/10 bg-[#161617] p-1 shadow-lg">
+                        <div role="menu" aria-label={'Actions for ' + p.name} className="absolute right-0 z-20 mt-1 w-52 rounded-xl border border-white/10 bg-[#151d19] p-1 shadow-lg">
                           <button type="button" role="menuitem" onClick={() => handleMarkSold(p)} className="flex min-h-[40px] w-full items-center rounded-lg px-3 text-left text-sm text-white/80 hover:bg-white/5">
                             {p.status === 'sold' ? 'Mark as available' : 'Mark as sold'}
                           </button>
