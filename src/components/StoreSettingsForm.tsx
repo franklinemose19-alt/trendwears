@@ -60,7 +60,7 @@ export default function StoreSettingsForm() {
             id={'store-' + String(key)}
             value={(settings[key] as string) ?? ''}
             onChange={(e) => setSettings({ ...settings, [key]: e.target.value })}
-            className="w-full rounded-lg border border-white/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-white/40"
+            className="w-full rounded-lg border border-white/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-[#c6f432]"
           />
         </div>
       ))}
@@ -83,16 +83,16 @@ export default function StoreSettingsForm() {
             >
               Reset to MIRA default
             </button>
-            <span className="text-xs text-white/40">Choose a darker colour so button text stays readable.</span>
+            <span className="text-xs text-white/50">Choose a darker colour so button text stays readable.</span>
           </div>
         ) : (
-          <p className="text-xs text-white/40">Custom branding is included in {byId('popular').name}.</p>
+          <p className="text-xs text-white/50">Custom branding is included in {byId('popular').name}.</p>
         )}
       </div>
 
       {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
 
-      <button type="submit" className="min-h-[44px] rounded-full bg-white px-6 text-sm font-medium text-black disabled:opacity-60">
+      <button type="submit" className="min-h-[44px] rounded-full bg-[#c6f432] px-6 text-sm font-semibold text-black hover:bg-[#d6ff52] disabled:opacity-60">
         {saved ? 'Saved' : 'Save settings'}
       </button>
     </form>
