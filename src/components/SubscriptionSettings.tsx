@@ -78,7 +78,7 @@ export default function SubscriptionSettings() {
         </div>
         <SubscriptionCountdown nextBillingDate={business.next_billing_date} />
       </section>
-      <p className="-mt-4 text-xs text-white/40">
+      <p className="-mt-4 text-xs text-white/50">
         If your subscription ends, your store is hidden from customers until payment is confirmed. Your products and data are kept.
       </p>
 
@@ -117,7 +117,7 @@ export default function SubscriptionSettings() {
             {popular.max_images} active product images, installable store, product categories, search and filtering,
             featured products, customer inquiries, store analytics and custom branding.
           </p>
-          <p className="mt-3 text-xs text-white/40">
+          <p className="mt-3 text-xs text-white/50">
             Your plan changes only after MIRA confirms your payment. Sending a message or tapping a button does not upgrade it.
           </p>
         </section>
@@ -125,17 +125,17 @@ export default function SubscriptionSettings() {
 
       {features && (
         <section aria-label="What your plan includes">
-          <h2 className="text-xs font-medium uppercase tracking-wide text-white/40">What your plan includes</h2>
+          <h2 className="text-xs font-medium uppercase tracking-wide text-white/50">What your plan includes</h2>
           {business.plan === 'basic' && (
-            <p className="mt-1 text-xs text-white/40">
+            <p className="mt-1 text-xs text-white/50">
               Locked features need {popular.name}. Your catalogue, WhatsApp ordering and basic customization stay available.
             </p>
           )}
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {featureLabels.map(([key, label]) => (
               <li key={key} className="flex items-center gap-2 text-sm">
-                {features[key] ? <Check size={15} aria-hidden="true" className="text-green-400" /> : <Lock size={15} aria-hidden="true" className="text-white/30" />}
-                <span className={features[key] ? 'text-white' : 'text-white/40'}>
+                {features[key] ? <Check size={15} aria-hidden="true" className="text-[#c6f432]" /> : <Lock size={15} aria-hidden="true" className="text-white/30" />}
+                <span className={features[key] ? 'text-white' : 'text-white/50'}>
                   {label}
                   {!features[key] && key !== 'cart' && key !== 'favorites' ? ' - requires ' + popular.name : ''}
                 </span>
@@ -145,7 +145,7 @@ export default function SubscriptionSettings() {
         </section>
       )}
 
-      <p className="text-xs text-white/40">{pro.name} is coming soon and cannot be purchased yet.</p>
+      <p className="text-xs text-white/50">{pro.name} is coming soon and cannot be purchased yet.</p>
     </div>
   )
 }
