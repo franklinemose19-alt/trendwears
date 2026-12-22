@@ -44,7 +44,7 @@ export default function AdminSettings() {
             onClick={() => setParams(t.id === 'store' ? {} : { tab: t.id })}
             className={
               'min-h-[44px] whitespace-nowrap border-b-2 px-4 text-sm ' +
-              (active === t.id ? 'border-white text-white' : 'border-transparent text-white/50 hover:text-white')
+              (active === t.id ? 'border-[#c6f432] text-white' : 'border-transparent text-white/50 hover:text-white')
             }
           >
             {t.label}
