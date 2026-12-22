@@ -20,18 +20,18 @@ export default function AdminGrowth() {
       </div>
 
       <section aria-labelledby="growth-share">
-        <h2 id="growth-share" className="text-xs font-medium uppercase tracking-wide text-white/40">Share your store</h2>
+        <h2 id="growth-share" className="text-xs font-medium uppercase tracking-wide text-white/50">Share your store</h2>
         <ShareStoreCard business={business} />
       </section>
 
       <section aria-labelledby="growth-refer">
-        <h2 id="growth-refer" className="mb-3 text-xs font-medium uppercase tracking-wide text-white/40">Refer and earn</h2>
+        <h2 id="growth-refer" className="mb-3 text-xs font-medium uppercase tracking-wide text-white/50">Refer and earn</h2>
         <ReferralPanel storeName={business.name} />
       </section>
 
       {features && (
         <section aria-labelledby="growth-install">
-          <h2 id="growth-install" className="mb-3 text-xs font-medium uppercase tracking-wide text-white/40">Install your store</h2>
+          <h2 id="growth-install" className="mb-3 text-xs font-medium uppercase tracking-wide text-white/50">Install your store</h2>
           <InstallableStoreCard business={business} enabled={features.installable_store} popularName={byId('popular').name} />
         </section>
       )}
