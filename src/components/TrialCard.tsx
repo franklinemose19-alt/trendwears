@@ -13,6 +13,8 @@ interface Props {
   onStarted: (business: Business) => void
 }
 
+const primaryButton = 'rounded-full bg-[#c6f432] px-6 py-2.5 text-sm font-semibold text-black hover:bg-[#d6ff52]'
+
 function PlanBoxes({ essential, signature }: { essential: PlanInfo; signature: PlanInfo }) {
   return (
     <div className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -20,9 +22,9 @@ function PlanBoxes({ essential, signature }: { essential: PlanInfo; signature: P
         <p className="font-medium">{essential.name}</p>
         <p className="text-white/60">KSh {(essential.monthly_price ?? 0).toLocaleString()}/month</p>
       </div>
-      <div className="rounded-xl border-2 border-white p-3 text-sm">
+      <div className="rounded-xl border-2 border-[#c6f432] p-3 text-sm">
         <p className="font-medium">
-          {signature.name} <span className="ml-1 rounded-full bg-white px-2 py-0.5 text-[10px] text-black">Recommended</span>
+          {signature.name} <span className="ml-1 rounded-full bg-[#c6f432] px-2 py-0.5 text-[10px] font-semibold text-black">Recommended</span>
         </p>
         <p className="text-white/60">KSh {(signature.monthly_price ?? 0).toLocaleString()}/month</p>
       </div>
@@ -66,7 +68,7 @@ export default function TrialCard({ business, essential, signature, onStarted }:
         <h2 className="mt-2 font-display text-xl">Complimentary MIRA Essential for 3 months</h2>
         <p className="mt-2 font-display text-3xl" aria-live="polite">{trialCountdownLabel(founding.msLeft)}</p>
         <dl className="mt-3 text-sm">
-          <dt className="text-white/40">Your complimentary period ends</dt>
+          <dt className="text-white/50">Your complimentary period ends</dt>
           <dd>{formatTrialDate(business.founding_ends_at)}</dd>
         </dl>
         {reminder && <p role="status" className="mt-4 rounded-lg bg-yellow-500/10 px-3 py-2 text-sm text-yellow-200">{reminder}</p>}
@@ -88,7 +90,7 @@ export default function TrialCard({ business, essential, signature, onStarted }:
           Your products, images, branding and settings are saved. Subscribe to bring your store back online. Nothing is charged automatically.
         </p>
         <PlanBoxes essential={essential} signature={signature} />
-        <a href="#payments" className="mt-4 inline-block rounded-full bg-white px-6 py-2.5 text-sm font-medium text-black">Choose a plan</a>
+        <a href="#payments" className={'mt-4 inline-block ' + primaryButton}>Choose a plan</a>
       </section>
     )
   }
@@ -106,7 +108,7 @@ export default function TrialCard({ business, essential, signature, onStarted }:
           type="button"
           onClick={handleStart}
           disabled={busy}
-          className="mt-4 rounded-full bg-white px-6 py-2.5 text-sm font-medium text-black disabled:opacity-60"
+          className={'mt-4 disabled:opacity-60 ' + primaryButton}
         >
           {busy ? 'Starting...' : 'Start my ' + PREVIEW_TRIAL_DAYS + '-day free trial'}
         </button>
@@ -121,16 +123,16 @@ export default function TrialCard({ business, essential, signature, onStarted }:
       <section aria-label="Free trial status" className="mt-6 rounded-2xl border border-white/20 bg-white/5 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-[11px] tracking-[0.2em] text-white/50">MIRA PREVIEW - FREE TRIAL</p>
-          <span className="rounded-full bg-green-500/15 px-3 py-0.5 text-xs text-green-400">Active</span>
+          <span className="rounded-full bg-[#c6f432]/15 px-3 py-0.5 text-xs text-[#c6f432]">Active</span>
         </div>
         <p className="mt-2 font-display text-3xl" aria-live="polite">{trialCountdownLabel(msLeft)}</p>
         <dl className="mt-3 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
           <div>
-            <dt className="text-white/40">Started</dt>
+            <dt className="text-white/50">Started</dt>
             <dd>{formatTrialDate(business.trial_started_at)}</dd>
           </div>
           <div>
-            <dt className="text-white/40">Ends</dt>
+            <dt className="text-white/50">Ends</dt>
             <dd>{formatTrialDate(business.trial_ends_at)}</dd>
           </div>
         </dl>
@@ -143,7 +145,7 @@ export default function TrialCard({ business, essential, signature, onStarted }:
         </p>
         <PlanBoxes essential={essential} signature={signature} />
         <div className="mt-4 flex flex-wrap gap-3">
-          <a href="#payments" className="rounded-full bg-white px-6 py-2.5 text-sm font-medium text-black">Upgrade now</a>
+          <a href="#payments" className={primaryButton}>Upgrade now</a>
           <a href="/#pricing" className="rounded-full border border-white/25 px-6 py-2.5 text-sm text-white/80 hover:border-white/50">Compare plans</a>
         </div>
       </section>
@@ -161,7 +163,7 @@ export default function TrialCard({ business, essential, signature, onStarted }:
           Your products, images, branding and settings are saved. Subscribe to bring your store back online. Nothing is charged automatically.
         </p>
         <PlanBoxes essential={essential} signature={signature} />
-        <a href="#payments" className="mt-4 inline-block rounded-full bg-white px-6 py-2.5 text-sm font-medium text-black">Choose a plan</a>
+        <a href="#payments" className={'mt-4 inline-block ' + primaryButton}>Choose a plan</a>
       </section>
     )
   }
