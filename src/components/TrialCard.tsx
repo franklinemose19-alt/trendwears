@@ -140,7 +140,7 @@ export default function TrialCard({ business, essential, signature, onStarted }:
         {reminder && <p role="status" className="mt-4 rounded-lg bg-yellow-500/10 px-3 py-2 text-sm text-yellow-200">{reminder}</p>}
 
         <p className="mt-4 text-sm text-white/60">
-          During your trial you have MIRA Essential: your branded store, up to {essential.max_images} product images and WhatsApp
+          During your trial you have MIRA Essential: your branded store, an installable store, up to {essential.max_images} product images and WhatsApp
           ordering. No automatic charges. Upgrade whenever you like and your remaining free days are kept.
         </p>
         <PlanBoxes essential={essential} signature={signature} />
