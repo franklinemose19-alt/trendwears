@@ -15,9 +15,11 @@ export default async function handler(req, res) {
   res.status(400).json({ error: 'Unknown action' })
 }
 
-// A store's app manifest is only issued while the store is active, paid up AND on a plan that
-// includes the installable store. Anything else gets no manifest, so the browser cannot offer
-// (or refresh) the install. The check runs on every request and is never cached for denials.
+// A store's app manifest is only issued while the store is active, inside a period it has access for AND on a plan that
+// includes the installable store (MIRA Essential and MIRA Signature both do). "A period it has access for" means the
+// next_billing_date is still in the future, which covers a paid month, the free trial and the Founding Partner period.
+// Anything else gets no manifest, so the browser cannot offer (or refresh) the install. The check runs on every request
+// and is never cached for denials.
 async function isEntitledToInstall(business) {
   if (!business) return false
   if (business.status !== 'active') return false
