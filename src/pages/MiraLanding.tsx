@@ -49,6 +49,7 @@ export default function MiraLanding() {
     'Build a real boutique storefront',
     'Add your products and up to ' + essential.max_images + ' images',
     'Test customer enquiries on WhatsApp',
+    'Installable store (Add to Home Screen)',
     'Mobile-friendly storefront',
   ]
 
@@ -58,6 +59,7 @@ export default function MiraLanding() {
     'Product images and details',
     'WhatsApp ordering',
     'Mobile-friendly design',
+    'Installable store (Add to Home Screen)',
     'About and Contact sections',
     'Basic customization',
     'Hosting and website maintenance included',
@@ -82,9 +84,9 @@ export default function MiraLanding() {
     { label: 'Active product images', essential: String(essential.max_images), signature: String(signature.max_images) },
     { label: 'Online catalogue and WhatsApp ordering', essential: true, signature: true },
     { label: 'Mobile-friendly design', essential: true, signature: true },
+    { label: 'Installable store (Add to Home Screen)', essential: true, signature: true },
     { label: 'About and Contact sections', essential: true, signature: true },
     { label: 'Basic customization', essential: true, signature: true },
-    { label: 'Installable store (Add to Home Screen)', essential: false, signature: true },
     { label: 'Product categories', essential: false, signature: true },
     { label: 'Search and filtering', essential: false, signature: true },
     { label: 'Featured products', essential: false, signature: true },
@@ -152,6 +154,19 @@ export default function MiraLanding() {
         <p className="mx-auto mb-8 max-w-md text-center text-sm text-white/50">
           Start with a free {PREVIEW_TRIAL_DAYS}-day trial, then choose the package that fits your boutique.
         </p>
+
+        <div className="mx-auto mb-10 flex max-w-2xl items-start gap-3 rounded-xl border border-[#c6f432]/30 bg-[#c6f432]/10 p-4">
+          <Smartphone size={20} className="mt-0.5 shrink-0 text-[#c6f432]" aria-hidden="true" />
+          <div>
+            <p className="text-sm font-medium text-white">Installable store included with every plan</p>
+            <p className="mt-1 text-xs text-white/70">
+              Customers can add your store to their phone's home screen for quick, convenient access. It installs from the
+              browser, not an app store, and runs as its own shortcut with your store's name, separate from the MIRA app.
+              Included in your free trial too.
+            </p>
+          </div>
+        </div>
+
         <div className="grid items-start gap-5 md:grid-cols-2 lg:grid-cols-4">
           {/* PREVIEW - free trial */}
           <div className="relative rounded-2xl border border-dashed border-[#c6f432]/40 bg-[#151d19] p-6">
@@ -216,17 +231,6 @@ export default function MiraLanding() {
               KSh {signaturePrice.toLocaleString()}<span className="text-sm text-white/50">/month</span>
             </p>
             <p className="mt-2 text-xs text-white/60">A more organized, branded shopping experience for growing boutiques.</p>
-            <div className="mt-5 flex items-start gap-3 rounded-lg border border-[#c6f432]/30 bg-[#c6f432]/10 p-3">
-              <Smartphone size={20} className="mt-0.5 shrink-0 text-[#c6f432]" />
-              <div>
-                <p className="text-sm font-medium text-white">Installable Store</p>
-                <p className="text-xs text-white/80">Add to Home Screen</p>
-                <p className="mt-1 text-xs text-white/60">
-                  Let your customers add your store to their phone's home screen for quick, convenient access.
-                  It installs from the browser and is not an app-store download.
-                </p>
-              </div>
-            </div>
             <ul className="mt-5 space-y-2.5">
               {signatureFeatures.map((f) => (
                 <li key={f.text} className="flex items-start gap-2 text-sm text-white/80">
