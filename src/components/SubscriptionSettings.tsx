@@ -114,7 +114,7 @@ export default function SubscriptionSettings() {
         <section aria-label="Upgrade" className="rounded-xl border border-white/15 bg-white/5 p-5">
           <p className="text-sm font-medium">Upgrade to {popular.name} - KSh {popular.monthly_price.toLocaleString()}/month</p>
           <p className="mt-1 text-xs text-white/60">
-            {popular.max_images} active product images, installable store, product categories, search and filtering,
+            {popular.max_images} active product images, product categories, search and filtering,
             featured products, customer inquiries, store analytics and custom branding.
           </p>
           <p className="mt-3 text-xs text-white/50">
