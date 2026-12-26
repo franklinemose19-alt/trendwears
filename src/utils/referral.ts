@@ -1,5 +1,3 @@
-import { PREVIEW_TRIAL_DAYS } from '@/config'
-
 const KEY = 'mira_ref'
 
 // A referral code is 8 letters/numbers. Anything else in a link is ignored.
@@ -37,18 +35,16 @@ export function referralLink(code: string, origin: string = window.location.orig
 
 export function referralShareMessage(storeName: string, link: string): string {
   return (
-    'Hi! I sell on MIRA (' + storeName + '). MIRA gives boutiques their own branded online store with WhatsApp ordering. ' +
-    'You can try it free for ' + PREVIEW_TRIAL_DAYS + ' days, no payment details needed: ' + link
+    'Hi! I sell on MIRA (' + storeName + '). MIRA gives boutiques and thrift stores their own branded online store ' +
+    'with WhatsApp ordering, and it is free to start: ' + link
   )
 }
 
-export type ReferralStep = { set_up: boolean; published: boolean; paying: boolean }
+export type ReferralStep = { set_up: boolean; published: boolean }
 
-// How far a referred store has got. It counts as a paying referral only when ALL four steps are done.
+// How far a referred store has got. It counts as an active referral once it is set up AND published.
 export function referralStageLabel(r: ReferralStep): string {
-  if (r.set_up && r.published && r.paying) return 'Paying subscriber'
-  if (r.paying) return 'Subscribed - setup not finished'
-  if (r.set_up && r.published) return 'Published'
+  if (r.set_up && r.published) return 'Active'
   if (r.set_up) return 'Store set up'
   return 'Signed up'
 }
