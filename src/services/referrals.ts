@@ -5,7 +5,6 @@ export interface ReferredStore {
   joined_at: string
   set_up: boolean
   published: boolean
-  paying: boolean
 }
 
 export interface ReferralSummary {
@@ -13,8 +12,7 @@ export interface ReferralSummary {
   signed_up: number
   set_up: number
   published: number
-  active_paying: number
-  partner: null | { since: string; ends_at: string; target: number; active_paying_in_period: number }
+  active: number
   referrals: ReferredStore[]
 }
 
@@ -34,8 +32,7 @@ export async function fetchMyReferrals(): Promise<ReferralSummary | null> {
 export interface AdminReferralRow {
   business_id: string
   signed_up: number
-  active_paying: number
-  partner_in_period: number | null
+  active: number
 }
 
 // MIRA administrators only (the database refuses anyone else).
