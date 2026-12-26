@@ -3,22 +3,22 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Sparkles } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import { fetchMyBusiness, registerBusiness } from '@/services/businesses'
+import { activateFreeStore } from '@/services/free'
 import { claimReferral } from '@/services/referrals'
 import { captureReferralFromUrl, getPendingReferral, clearPendingReferral } from '@/utils/referral'
-import { PREVIEW_TRIAL_DAYS } from '@/config'
 import type { Business } from '@/types'
 
 const inputClass = 'w-full rounded-lg border border-white/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-[#c6f432]'
 
-// The free-trial promise, shown wherever a new store is created.
-function FreeTrialNote({ referralCode }: { referralCode: string | null }) {
+// MIRA is free: shown wherever a new store is created.
+function FreeNote({ referralCode }: { referralCode: string | null }) {
   return (
     <div className="mt-4 rounded-xl border border-[#c6f432]/30 bg-[#c6f432]/10 px-4 py-3">
-      <p className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.2em] text-[#c6f432]">
-        <Sparkles size={12} aria-hidden="true" /> {PREVIEW_TRIAL_DAYS} DAYS FREE
+      <p className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.14em] text-[#c6f432]">
+        <Sparkles size={12} aria-hidden="true" /> FREE FOR BOUTIQUES AND THRIFT STORES
       </p>
       <p className="mt-1 text-xs text-white/60">
-        No upfront subscription payment. No automatic charges. No payment details required. You start your free trial from your dashboard.
+        No subscription. No payment details. Your store goes live as soon as you create it.
       </p>
       {referralCode && (
         <p className="mt-2 text-xs text-white/50">
@@ -43,6 +43,15 @@ export default function Register() {
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
   const [referralCode, setReferralCode] = useState<string | null>(null)
+
+  // Every store is free, so it goes live straight away. If this fails, the dashboard switches it on when it opens.
+  async function goLive() {
+    try {
+      await activateFreeStore()
+    } catch {
+      /* the dashboard tries again */
+    }
+  }
 
   // Apply the referral code from the link the merchant arrived through. A problem here never blocks signing up.
   async function applyReferral() {
@@ -88,6 +97,7 @@ export default function Register() {
     setError('')
     try {
       await registerBusiness({ name: businessName, whatsappNumber })
+      await goLive()
       await applyReferral()
       navigate('/admin')
     } catch (err: any) {
@@ -113,6 +123,7 @@ export default function Register() {
       }
 
       await registerBusiness({ name: businessName, whatsappNumber })
+      await goLive()
       await applyReferral()
       navigate('/admin')
     } catch (err: any) {
@@ -164,7 +175,7 @@ export default function Register() {
           <h1 className="font-display text-2xl">Finish setting up your store</h1>
           <p className="mt-1 text-sm text-white/50">Signed in as {loggedInEmail}</p>
 
-          <FreeTrialNote referralCode={referralCode} />
+          <FreeNote referralCode={referralCode} />
 
           <div className="mt-6 space-y-4">
             <div>
@@ -198,7 +209,7 @@ export default function Register() {
         <h1 className="font-display text-2xl">Start your free store</h1>
         <p className="mt-1 text-sm text-white/50">Your own branded online store, powered by MIRA</p>
 
-        <FreeTrialNote referralCode={referralCode} />
+        <FreeNote referralCode={referralCode} />
 
         <div className="mt-6 space-y-4">
           <div>
