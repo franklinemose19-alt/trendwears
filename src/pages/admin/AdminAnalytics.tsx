@@ -3,12 +3,10 @@ import { Link } from 'react-router-dom'
 import { fetchProductsWithStats, sortProducts } from '@/services/products'
 import { fetchViewsLast30Days } from '@/services/admin'
 import { fetchMyBusiness, fetchPlanFeatures } from '@/services/businesses'
-import { usePlans } from '@/hooks/usePlans'
 import AnalyticsChart from '@/components/AnalyticsChart'
 import type { ProductWithStats } from '@/types'
 
 export default function AdminAnalytics() {
-  const { byId } = usePlans()
   const [products, setProducts] = useState<ProductWithStats[]>([])
   const [chartData, setChartData] = useState<{ date: string; views: number }[]>([])
   const [allowed, setAllowed] = useState<boolean | null>(null)
@@ -29,12 +27,13 @@ export default function AdminAnalytics() {
   if (!allowed) {
     return (
       <div className="rounded-2xl border border-white/10 p-8 text-center">
-        <h1 className="font-display text-xl">Store Insights is included in {byId('popular').name}</h1>
+        <h1 className="font-display text-xl">Store Insights is coming soon</h1>
         <p className="mt-2 text-sm text-white/50">
-          Upgrade to see how customers find and engage with your products.
+          This premium tool is not available yet. We will announce it when it launches. Your product views, likes and
+          WhatsApp enquiries are already on your Overview.
         </p>
-        <Link to="/admin/settings?tab=subscription" className="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-[#c6f432] px-6 text-sm font-semibold text-black hover:bg-[#d6ff52]">
-          View plan options
+        <Link to="/admin" className="mt-6 inline-flex min-h-[44px] items-center rounded-full border border-white/25 px-6 text-sm text-white/90 hover:border-white/50">
+          Back to Overview
         </Link>
       </div>
     )
