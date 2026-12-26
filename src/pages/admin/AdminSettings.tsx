@@ -1,14 +1,14 @@
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { MessageCircle, LogOut } from 'lucide-react'
 import StoreSettingsForm from '@/components/StoreSettingsForm'
-import SubscriptionSettings from '@/components/SubscriptionSettings'
+import PlanSettings from '@/components/PlanSettings'
 import { useAuth } from '@/hooks/useAuth'
 import { useAdmin } from '@/hooks/useAdmin'
 import { supportWhatsAppUrl } from '@/config'
 
 const tabs = [
   { id: 'store', label: 'Store' },
-  { id: 'subscription', label: 'Subscription' },
+  { id: 'plan', label: 'Your plan' },
   { id: 'account', label: 'Account & help' },
 ] as const
 
@@ -20,7 +20,9 @@ export default function AdminSettings() {
   const { signOut } = useAuth()
   const navigate = useNavigate()
 
-  const requested = params.get('tab')
+  // Old links to ?tab=subscription now open the plan tab.
+  const raw = params.get('tab')
+  const requested = raw === 'subscription' ? 'plan' : raw
   const active: TabId = tabs.some((t) => t.id === requested) ? (requested as TabId) : 'store'
 
   async function handleLogout() {
@@ -54,12 +56,12 @@ export default function AdminSettings() {
 
       <div role="tabpanel" id={'panel-' + active} aria-labelledby={'tab-' + active} className="mt-6">
         {active === 'store' && <StoreSettingsForm />}
-        {active === 'subscription' && <SubscriptionSettings />}
+        {active === 'plan' && <PlanSettings />}
         {active === 'account' && (
           <div className="max-w-lg space-y-6">
             <section>
               <h2 className="text-sm font-medium">Help and support</h2>
-              <p className="mt-1 text-sm text-white/50">Questions about your store, a payment or your plan? Message MIRA on WhatsApp.</p>
+              <p className="mt-1 text-sm text-white/50">Questions about your store? Message MIRA on WhatsApp.</p>
               <a
                 href={supportWhatsAppUrl('Hi MIRA, I need help with my store: ' + (business?.name ?? ''))}
                 target="_blank"
