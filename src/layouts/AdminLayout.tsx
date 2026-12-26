@@ -3,23 +3,19 @@ import { Link, Outlet } from 'react-router-dom'
 import { ExternalLink } from 'lucide-react'
 import AdminSidebar, { AdminBottomNav } from '@/components/AdminSidebar'
 import { fetchMyBusiness, fetchPlanFeatures } from '@/services/businesses'
-import { fetchMyPayments } from '@/services/payments'
-import { syncTrialStatus } from '@/services/trial'
-import { useServerNow } from '@/hooks/useServerNow'
+import { activateFreeStore } from '@/services/free'
 import { storeVisibility } from '@/utils/adminStatus'
 import type { AdminContextValue } from '@/hooks/useAdmin'
-import type { Business, PaymentRecord, PlanFeatures } from '@/types'
+import type { Business, PlanFeatures } from '@/types'
 
 export default function AdminLayout() {
-  const now = useServerNow()
   const [business, setBusiness] = useState<Business | null>(null)
   const [features, setFeatures] = useState<PlanFeatures | null>(null)
-  const [payments, setPayments] = useState<PaymentRecord[]>([])
   const [loading, setLoading] = useState(true)
 
-  // Loads the store, its plan features and its payments once, and again whenever something changes (a payment, a trial start).
+  // Loads the store and its plan features. Every store is free, so a store that is still waiting is switched on here.
   const reload = useCallback(async () => {
-    try { await syncTrialStatus() } catch { /* the label is cosmetic: access follows the dates */ }
+    try { await activateFreeStore() } catch { /* the store stays as it is, and this runs again the next time */ }
     const b = await fetchMyBusiness().catch(() => null)
     if (!b) {
       setLoading(false)
@@ -27,15 +23,15 @@ export default function AdminLayout() {
     }
     setBusiness(b)
     fetchPlanFeatures(b.plan).then(setFeatures).catch(() => {})
-    fetchMyPayments(b.id).then(setPayments).catch(() => setPayments([]))
     setLoading(false)
   }, [])
 
   useEffect(() => { reload() }, [reload])
 
   const name = business?.name ?? 'My store'
-  const visibility = business ? storeVisibility(business, now) : null
-  const context: AdminContextValue = { business, features, payments, loading, reload, setBusiness }
+  const visibility = business ? storeVisibility(business) : null
+  // payments stays in the shared context (always empty) so the dormant payment screens still compile
+  const context: AdminContextValue = { business, features, payments: [], loading, reload, setBusiness }
 
   return (
     <div className="flex min-h-screen bg-[#0b140f] text-[#e8e8e6]">
