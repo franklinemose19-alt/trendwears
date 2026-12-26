@@ -10,13 +10,12 @@ import { usePlans } from '@/hooks/usePlans'
 import { useServerNow } from '@/hooks/useServerNow'
 import { buildNotices, storeVisibility } from '@/utils/adminStatus'
 import { timeAgo } from '@/utils/timeAgo'
-import SubscriptionSummary from '@/components/SubscriptionSummary'
 import type { OverviewStats } from '@/types'
 
 const toneClass = { alert: 'text-red-300', warn: 'text-yellow-200', info: 'text-white/70' } as const
 
 export default function AdminDashboard() {
-  const { business, payments, loading, reload, setBusiness } = useAdmin()
+  const { business, loading } = useAdmin()
   const { byId } = usePlans()
   const now = useServerNow()
   const [stats, setStats] = useState<OverviewStats | null>(null)
@@ -34,8 +33,9 @@ export default function AdminDashboard() {
   if (loading) return <p className="text-white/50">Loading...</p>
   if (!business) return <p className="text-white/50">We could not load your store. Please refresh the page.</p>
 
-  const visibility = storeVisibility(business, now)
-  const notices = buildNotices({ business, payments, now, usedImages, imageLimit: byId(business.plan).max_images })
+  const plan = byId(business.plan)
+  const visibility = storeVisibility(business)
+  const notices = buildNotices({ business, usedImages, imageLimit: plan.max_images })
 
   async function handleShare() {
     const url = window.location.origin + '/store/' + business!.slug
@@ -138,13 +138,21 @@ export default function AdminDashboard() {
         )}
       </section>
 
-      <SubscriptionSummary
-        business={business}
-        onStarted={(updated) => {
-          setBusiness(updated)
-          reload()
-        }}
-      />
+      <section aria-label="Your plan" className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+        <div className="min-w-0">
+          <p className="text-sm font-medium">{plan.name}{business.plan === 'basic' ? ' - Free' : ''}</p>
+          <p className="mt-0.5 text-xs text-white/50">
+            {plan.max_images} product images, installable store and WhatsApp ordering.
+            {business.plan === 'basic' ? ' Premium tools are coming soon.' : ''}
+          </p>
+        </div>
+        <Link
+          to="/admin/settings?tab=plan"
+          className="inline-flex min-h-[36px] items-center rounded-full border border-white/20 px-4 text-xs text-white/80 hover:border-[#c6f432] hover:text-[#c6f432]"
+        >
+          What's included
+        </Link>
+      </section>
     </div>
   )
 }
