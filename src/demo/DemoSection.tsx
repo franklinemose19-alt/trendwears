@@ -8,14 +8,15 @@ import type { PlanInfo } from '@/types'
 const DemoStore = lazy(() => import('@/demo/DemoStore'))
 
 interface Props {
-  essential: PlanInfo
-  signature: PlanInfo
-  atelier: PlanInfo
+  // MIRA is free, so the demo no longer shows plan details. These are optional and ignored; callers may still pass them.
+  essential?: PlanInfo
+  signature?: PlanInfo
+  atelier?: PlanInfo
 }
 
 const teaser = DEMO_PRODUCTS.filter((p) => p.tags.includes('featured')).slice(0, 4)
 
-export default function DemoSection({ essential, signature, atelier }: Props) {
+export default function DemoSection(_props: Props) {
   const [open, setOpen] = useState<{ productId?: string } | null>(null)
   const triggerRef = useRef<HTMLElement | null>(null)
 
@@ -90,12 +91,7 @@ export default function DemoSection({ essential, signature, atelier }: Props) {
             </div>
           }
         >
-          <DemoStore
-            onClose={closeDemo}
-            onSeePricing={seePricing}
-            initialProductId={open.productId}
-            plans={{ essential, signature, atelier }}
-          />
+          <DemoStore onClose={closeDemo} onSeePricing={seePricing} initialProductId={open.productId} />
         </Suspense>
       )}
     </section>
