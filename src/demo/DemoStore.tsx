@@ -5,7 +5,6 @@ import { DEMO_PRODUCTS, DEMO_STORE, categoriesFor } from '@/demo/miraStudio'
 import type { DemoProduct } from '@/demo/miraStudio'
 import DemoImage from '@/demo/DemoImage'
 import { buildProductEnquiry } from '@/utils/whatsapp'
-import type { PlanInfo } from '@/types'
 
 type ShopBy = 'all' | 'men' | 'women' | 'unisex' | 'accessories'
 type Collection = 'all' | 'new' | 'featured'
@@ -38,17 +37,10 @@ const chip = (selected: boolean) =>
   'whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm transition-colors ' +
   (selected ? 'border-ink bg-ink text-paper' : 'border-ink/15 text-stone hover:border-ink/40')
 
-interface Plans {
-  essential: PlanInfo
-  signature: PlanInfo
-  atelier: PlanInfo
-}
-
 interface Props {
   onClose: () => void
   onSeePricing: () => void
   initialProductId?: string
-  plans: Plans
 }
 
 function ProductView({ product, onBack }: { product: DemoProduct; onBack: () => void }) {
@@ -163,7 +155,7 @@ function ProductView({ product, onBack }: { product: DemoProduct; onBack: () => 
   )
 }
 
-export default function DemoStore({ onClose, onSeePricing, initialProductId, plans }: Props) {
+export default function DemoStore({ onClose, onSeePricing, initialProductId }: Props) {
   const [productId, setProductId] = useState<string | null>(initialProductId ?? null)
   const [shopBy, setShopBy] = useState<ShopBy>('all')
   const [category, setCategory] = useState('All')
@@ -350,34 +342,28 @@ export default function DemoStore({ onClose, onSeePricing, initialProductId, pla
 
         <section aria-labelledby="demo-packages" className="mt-14 rounded-2xl border border-ink/10 p-5 md:p-6">
           <h3 id="demo-packages" className="font-display text-xl">Run a boutique like this on MIRA</h3>
-          <p className="mt-1 text-sm text-stone">Pick the package that fits. MIRA Preview is a temporary 29-day free trial, not a permanent free plan.</p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-dashed border-ink/25 p-4">
-              <p className="text-sm font-medium">MIRA Preview</p>
-              <p className="mt-1 text-lg">KSh 0 <span className="text-xs text-stone">for 29 days</span></p>
-            </div>
-            <div className="rounded-xl border border-ink/15 p-4">
-              <p className="text-sm font-medium">{plans.essential.name}</p>
-              <p className="mt-1 text-lg">{money(plans.essential.monthly_price ?? 0)}<span className="text-xs text-stone">/month</span></p>
-            </div>
+          <p className="mt-1 text-sm text-stone">MIRA is free for boutiques and thrift stores. No subscription and no payment details.</p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="rounded-xl border-2 border-ink p-4">
               <p className="text-sm font-medium">
-                {plans.signature.name}
-                <span className="ml-2 rounded-full bg-ink px-2 py-0.5 text-[10px] text-paper">Recommended</span>
+                MIRA Essential
+                <span className="ml-2 rounded-full bg-ink px-2 py-0.5 text-[10px] text-paper">Free</span>
               </p>
-              <p className="mt-1 text-lg">{money(plans.signature.monthly_price ?? 0)}<span className="text-xs text-stone">/month</span></p>
+              <p className="mt-1 text-lg">Free</p>
+              <p className="mt-1 text-xs text-stone">100 product images, WhatsApp ordering and an installable store.</p>
             </div>
             <div className="rounded-xl border border-ink/10 bg-ink/[0.03] p-4">
-              <p className="text-sm font-medium">{plans.atelier.name}</p>
+              <p className="text-sm font-medium">Premium tools</p>
               <p className="mt-1 text-lg text-stone">Coming Soon</p>
+              <p className="mt-1 text-xs text-stone">Categories, search, featured products, analytics and custom branding.</p>
             </div>
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <Link to="/register" className="rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper">
-              Create Your Store
+              Start My Free Store
             </Link>
             <button type="button" onClick={onSeePricing} className="rounded-full border border-ink/20 px-6 py-3 text-sm text-ink hover:border-ink/50">
-              See full pricing
+              See what is included
             </button>
             <button type="button" onClick={onClose} className="px-2 py-3 text-sm text-stone underline hover:text-ink">
               Back to MIRA
