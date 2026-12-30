@@ -4,6 +4,8 @@ import { useAuth } from '@/hooks/useAuth'
 import { supabase } from '@/lib/supabase'
 import { fetchMyBusiness } from '@/services/businesses'
 
+const inputClass = 'w-full rounded-lg border border-white/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-[#c6f432]'
+
 export default function Login() {
   const { signIn } = useAuth()
   const navigate = useNavigate()
@@ -48,47 +50,51 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0a0a0b] px-5 text-[#e8e8e6]">
-      <form onSubmit={handleSubmit} className="w-full max-w-sm rounded-2xl border border-white/10 p-8">
+    <div className="flex min-h-screen items-center justify-center bg-[#0b140f] px-5 text-[#e8e8e6]">
+      <form onSubmit={handleSubmit} className="w-full max-w-sm rounded-2xl border border-white/10 bg-[#151d19] p-8">
         <h1 className="font-display text-2xl">Sign in</h1>
         <p className="mt-1 text-sm text-white/50">MIRA account</p>
 
         <div className="mt-6 space-y-4">
           <div>
-            <label className="mb-1 block text-sm text-white/60">Email</label>
+            <label htmlFor="login-email" className="mb-1 block text-sm text-white/60">Email</label>
             <input
+              id="login-email"
               type="email"
               required
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-white/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-white/40"
+              className={inputClass}
             />
           </div>
           <div>
-            <label className="mb-1 block text-sm text-white/60">Password</label>
+            <label htmlFor="login-password" className="mb-1 block text-sm text-white/60">Password</label>
             <input
+              id="login-password"
               type="password"
               required
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-white/15 bg-transparent px-3 py-2 text-sm outline-none focus:border-white/40"
+              className={inputClass}
             />
           </div>
         </div>
 
-        {error && <p className="mt-4 text-sm text-red-400">{error}</p>}
+        {error && <p role="alert" className="mt-4 text-sm text-red-400">{error}</p>}
 
         <button
           type="submit"
           disabled={busy}
-          className="mt-6 w-full rounded-lg bg-white py-2.5 text-sm font-medium text-black disabled:opacity-50"
+          className="mt-6 w-full rounded-lg bg-[#c6f432] py-2.5 text-sm font-semibold text-black hover:bg-[#d6ff52] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c6f432] disabled:opacity-50"
         >
           {busy ? 'Signing in...' : 'Sign in'}
         </button>
 
         <p className="mt-5 text-center text-sm text-white/50">
           Don't have a store yet?{' '}
-          <Link to="/register" className="text-white hover:underline">Register your business</Link>
+          <Link to="/register" className="text-[#c6f432] hover:underline">Start your free store</Link>
         </p>
       </form>
     </div>
